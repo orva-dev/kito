@@ -54,8 +54,13 @@ enum ChatGPT {
         try await requireLogin()
         let instruction = "Return one JSON object as requested, with no markdown. Do not use tools or access any files. Only propose a next step for Kito to review.\n"
         let selected = route("",choice:model,context:false)
-        let options = selected.isEmpty ? arguments : arguments + ["--model",selected]
-        let result = try await run(options,input:instruction+input,image:image,timeout:100)
+        let options = selected.isEmpty ? arguments : arguments + ["--model",selected,"-c","model_reasoning_effort=\"low\""]
+        let result: Result
+        do {
+            result = try await run(options,input:instruction+input,image:image,timeout:35)
+        } catch let error as URLError where error.code == .timedOut {
+            throw ProviderFailure("Нет ответа от ChatGPT за 35 секунд. Проверь подключение или выбери другую модель.", "ChatGPT did not reply within 35 seconds. Check the connection or select another model.")
+        }
         try Task.checkCancellation()
         guard result.code == 0, !result.out.isEmpty else {
             let error = result.err.lowercased()

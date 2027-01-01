@@ -1,6 +1,6 @@
 ![Kito](Resources/Cover-en.jpg)
 
-English · [Русский](README.ru.md) · [Download](Downloads/Kito-3.0.0-macOS-arm64.dmg?raw=true)
+English · [Русский](README.ru.md) · [Download](https://github.com/orva-dev/kito/releases/latest)
 
 Enable background listening, then say “Kito, open Finder” while the panel is hidden. This experimental build runs in the menu bar on Apple Silicon Macs with macOS 15 or later. Built-in commands work without an account.
 

@@ -22,6 +22,10 @@ struct Ticket {
     @Published var latency: Double?
     @Published var elapsed: Double?
     var job: Task<Void,Never>?
+    // Pointer movement is only a stop signal while controlling the Mac.
+    var interruptOnInput: Bool {
+        job != nil && decision == nil && phase != .planning && phase != .thinking
+    }
     var ticket = Ticket()
     var decision: CheckedContinuation<Bool,Never>?
     var reveal: ()->Void = {}
@@ -143,7 +147,9 @@ struct Ticket {
             let planner: (String, Data?) async throws -> String = { [self] prompt, image in
                 try Task.checkCancellation()
                 guard ticket.accepts(id) else {throw CancellationError()}
-                phase = .planning
+                let label = model == "gpt-6.1-terra" ? "Terra" : model == "gpt-6-luna" ? "Luna" : "ChatGPT"
+                report(provider == .chatGPT ? tr("Жду ответ от ","Waiting for ") + label + "…" : tr("Жду ответ…","Waiting for a reply…"), .planning)
+                defer { if ticket.accepts(id) { phase = .executing } }
                 let t = ProcessInfo.processInfo.systemUptime
                 let result = try await client.ask(prompt+"\nUser preferences: "+custom,image:image)
                 try Task.checkCancellation()

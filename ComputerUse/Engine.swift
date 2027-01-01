@@ -18,7 +18,7 @@ struct AgentMove: Decodable {
         let json = text.hasPrefix("```") && text.hasSuffix("```") ? text.components(separatedBy:"\n").dropFirst().dropLast().joined(separator:"\n") : text
         guard json.utf8.count < 10000, let step = try? JSONDecoder().decode(Self.self,from:Data(json.utf8)),
               ["click","double","secondary","type","select","drag","shortcut","scroll","focus","launch","url","highlight","wait","reply"].contains(step.action),
-              (step.value ?? "").count <= 500 else { throw ControlError("Модель вернула неверную команду","Invalid model command") }
+              (step.value ?? "").count <= (step.action == "reply" ? 4000 : 500) else { throw ControlError("Модель вернула неверную команду","Invalid model command") }
         return step
     }
 }

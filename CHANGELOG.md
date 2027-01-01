@@ -1,3 +1,9 @@
+## Kito 3.0.1
+
+Движение мыши больше не прерывает ожидание ответа. При управлении Mac ручная остановка сохраняется. Kito показывает выбранную модель и сообщает, если ChatGPT не ответил за 35 секунд.
+
+Moving the pointer no longer cancels a pending reply. Manual input still interrupts Mac actions. Kito shows the selected model and reports a timeout after 35 seconds without a ChatGPT response.
+
 ## Kito 3.0.0
 
 В настройках открой «Голос» и включи «Слушать в фоне по имени „Кито“». Закрой настройки и один раз нажми микрофон. Произнеси имя и команду одной фразой. Когда панель скрыта, микрофон остаётся включённым. Чтобы завершить сеанс, выбери «Остановить всё» в строке меню.

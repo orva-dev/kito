@@ -145,7 +145,7 @@ struct Preferences: View {
             Diagnostics(s:s,voice:voice)
         default:
             Manta(ink:.accentColor,animated:!noMotion).frame(width:86,height:86)
-            Text("Kito 3.0.0 · ORVA Dev").font(.title2)
+            Text("Kito 3.0.1 · ORVA Dev").font(.title2)
             Text("Your Mac, hands-free.")
             Text("MIT · 2027")
             Button(tr("Повторить настройку","Run setup again")){step = 0;verified = false; ready = false}

@@ -197,7 +197,7 @@ final class Floating: NSPanel {
                 return true
             }
         }
-        if s.job != nil && s.decision == nil {
+        if s.interruptOnInput {
             if e.type == .mouseMoved || e.type == .leftMouseDragged || e.type == .keyDown || !local {s.cancel()}
         }
         return false

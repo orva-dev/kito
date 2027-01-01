@@ -10,6 +10,16 @@ import AppKit
         await s.job?.value
         precondition(s.phase == .interrupted && s.decision == nil)
         print("Cancelled confirmation passed")
+        s.job = Task { }
+        for state in [Phase.thinking, .planning] {
+            s.phase = state
+            precondition(!s.interruptOnInput)
+        }
+        s.phase = .executing
+        precondition(s.interruptOnInput)
+        s.cancel(all:true)
+        precondition(!s.interruptOnInput)
+        print("Input during model wait and action interruption passed")
         var samples = [Double]()
         for _ in 0..<100 {
             let old = s.ticket.id
