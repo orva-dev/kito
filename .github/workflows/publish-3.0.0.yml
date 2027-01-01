@@ -1,0 +1,49 @@
+name: Publish Kito 3.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-3.0.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: de23e9915aef3d49511af011f5c7585f48ac6913
+          persist-credentials: false
+      - name: Verify packages and publish v3.0.0
+        working-directory: Downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > SHA256SUMS.txt <<'EOF'
+          d83e3931c275495f412ed12336264442c1fccffc82f667c5fbafef9b71be0516  Kito-3.0.0-macOS-arm64.dmg
+          317fdd3c9012b0d912a606f2d6e7e970370e59a675b704d48ab3821124fd0883  Kito-3.0.0-macOS-arm64.zip
+          EOF
+          sha256sum -c SHA256SUMS.txt
+          cat > notes.md <<'EOF'
+          ![Kito](https://raw.githubusercontent.com/orva-dev/kito/v3.0.0/Resources/Cover-en.jpg)
+
+          ## English
+
+          Enable background listening in Voice settings, close settings and click the microphone once. Say “Kito, open Finder” in one phrase. Speech recognition runs on your Mac. Hiding the panel keeps the microphone on. Use **Stop everything** in the menu bar to end the session.
+
+          ChatGPT subscribers can connect through Codex. Auto selects Luna for questions and Terra for controls or window context. Waiting for the wake word uses no Codex requests.
+
+          Apple Silicon, macOS 15 or later. Open the DMG and drag Kito into Applications. This experimental build is locally signed and not notarized. [Setup and privacy](https://github.com/orva-dev/kito/blob/v3.0.0/README.md)
+
+          ![Кито](https://raw.githubusercontent.com/orva-dev/kito/v3.0.0/Resources/Cover-ru.jpg)
+
+          ## Русский
+
+          Включи фоновое прослушивание в разделе «Голос», закрой настройки и один раз нажми микрофон. Скажи одной фразой «Кито, открой Finder». Mac распознаёт речь локально. При скрытой панели микрофон остаётся включённым. Чтобы закончить сеанс, выбери «Остановить всё» в строке меню.
+
+          Подписку ChatGPT можно подключить через Codex. В режиме «Авто» Luna отвечает на вопросы, а Terra получает команды управления и задачи с контекстом окна. Ожидание обращения не расходует лимит Codex.
+
+          Нужен Mac с Apple Silicon и macOS 15 или новее. Открой DMG и перетащи Kito в «Программы». У экспериментальной сборки локальная подпись без нотариального заверения Apple. [Настройка и конфиденциальность](https://github.com/orva-dev/kito/blob/v3.0.0/README.ru.md)
+          EOF
+          gh release create v3.0.0 --repo orva-dev/kito --target de23e9915aef3d49511af011f5c7585f48ac6913 --title 'Kito 3.0.0' --notes-file notes.md Kito-3.0.0-macOS-arm64.{dmg,zip} SHA256SUMS.txt
+          gh release view v3.0.0 --repo orva-dev/kito --json url,assets,isDraft --jq '[.url,.isDraft,.assets[].name]'
