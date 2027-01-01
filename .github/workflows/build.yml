@@ -1,0 +1,18 @@
+name: macOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash Scripts/test.sh
+      - run: xcodebuild -project Kito.xcodeproj -scheme Kito -configuration Release -destination 'generic/platform=macOS' -derivedDataPath work/DD build
+      - run: bash Scripts/release.sh work/DD/Build/Products/Release/Kito.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kito-arm64
+          path: |
+            outputs/*.dmg
+            outputs/*.zip
